@@ -7,10 +7,8 @@ const { notice } = require('../config/notice.js');
 const User = require('./user.js');
 
 const crypto = require('crypto');
-const request = require('request-promise-native');
 const axios = require('axios');
 const cheerio = require('cheerio');
-const { error } = require('console');
 
 /**
  * 이미지 임베딩 추출하는 함수
@@ -20,15 +18,15 @@ const { error } = require('console');
  */
 async function getEmbedding(imgBase64, trace) {
     try {
-        const options = {
-            method: 'POST',
-            uri: keys.pay.EMBED_URL,
-            json: {
-                image: imgBase64
+        const { data: reqData } = await axios.post(
+            keys.pay.EMBED_URL,
+            { image: imgBase64 },
+            {
+                maxBodyLength: Infinity,
+                maxContentLength: Infinity,
             }
-        };
+        );
 
-        const reqData = await request(options);
         if (!reqData.success) {
             return {
                 success: false,
@@ -344,7 +342,7 @@ async function compareHashedPassword(targetPassword, customer_id, trace) {
                 error: null
             };
         }
-        
+
         if (query.length === 0) {
             return {
                 success: false,
@@ -471,7 +469,7 @@ async function compareHashedStorePassword(targetPassword, trace) {
  */
 async function createStore(store_name, trace) {
     try {
-        if (!store_name || store_name === '' || typeof(store_name) != 'string') {
+        if (!store_name || store_name === '' || typeof (store_name) != 'string') {
             return {
                 success: false,
                 data: null,
@@ -1110,7 +1108,7 @@ async function rejectCharge(charge_id, trace) {
         }
 
         const pay_id = transaction.data[0].pay_id;
-        
+
         const commands = [
             `UPDATE charge
             SET status = ?, pay_id = ?, processed_by = ?, processed_at = NOW() 
@@ -1311,7 +1309,7 @@ async function getTotalAmount(store_id, product_items, trace) {
  */
 async function getProductNameByBarcode(barcode, trace) {
     try {
-        if (typeof(barcode) !== 'string') {
+        if (typeof (barcode) !== 'string') {
             return {
                 success: false,
                 data: null,
@@ -1497,7 +1495,7 @@ async function getBalanceForTransaction(customer_id, trace) {
                 error: null
             };
         }
-        
+
         const balance = Number(query[0].balance);
         if (Number.isNaN(balance)) {
             return {
@@ -1722,7 +1720,7 @@ async function requestPayment(customer_id, product_items, password, face_image_i
                     error: null
                 };
             }
-            
+
             return {
                 success: false,
                 data: null,
@@ -1808,7 +1806,7 @@ function cosineSimilarity(a, b) {
 }
 
 module.exports = {
-    getEmbedding, compareEmbeding, signFace, hashPassword, signHashedPassword, signHashedStorePassword, 
+    getEmbedding, compareEmbeding, signFace, hashPassword, signHashedPassword, signHashedStorePassword,
     compareHashedPassword, compareHashedStorePassword, createStore, deleteStore, queryStore, getStoreName, createProduct, changeProduct, deleteProduct, queryProduct,
     approveCharge, rejectCharge, createPaymentTransaction, getTotalAmount,
     getProductNameByBarcode, getProductInfo, getProductInfoByBarcode,

@@ -131,8 +131,6 @@ async function syncMeal() {
             results.push(`${startDate}~${endDate} 실패`);
         }
     }
-
-    console.log(`[급식 자동 등록] ${results.join(' | ')}`);
     return results;
 }
 

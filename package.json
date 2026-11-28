@@ -15,11 +15,18 @@
     "express-session": "^1.18.1",
     "multer": "^2.0.2",
     "mysql": "^2.18.1",
-    "node-cron": "^3.0.3",
+    "mysql2": "^3.24.6",
+    "node-cron": "^4.6.0",
     "passport": "^0.7.0",
     "passport-google-oauth2": "^0.2.0",
     "redis": "^5.0.1",
     "systeminformation": "^5.25.11",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "overrides": {
+    "mysql2": "$mysql2",
+    "node-cron": {
+      "uuid": "^11.1.1"
+    }
   }
 }
